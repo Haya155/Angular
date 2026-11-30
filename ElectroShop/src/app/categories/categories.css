@@ -1,0 +1,26 @@
+h1 {
+  text-align: center;
+  color: darkolivegreen;
+}
+
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 30px;
+}
+
+.category {
+  background-color: #e8ebd9;
+  color: darkolivegreen;
+  width: 220px;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+p {
+  text-align: center;
+  color: darkolivegreen;
+}

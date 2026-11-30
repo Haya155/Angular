@@ -1,14 +1,17 @@
-import { Component, signal, Input, Output, EventEmitter } from '@angular/core';
+
+import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { products } from '../products/products';
 
 @Component({
   selector: 'app-product-details',
-  standalone: true,
+  standalone: false,
   styleUrl: './product-details.css',
   templateUrl: './product-details.html',
 })
 export class ProductDetails {
 
-  @Input() productName: string = "";
+  /*@Input() productName: string = "";
   @Input() productDescription: string = "";
   @Input() productPrice: number = 0;
   @Input() isAvailable: boolean = false;
@@ -37,5 +40,22 @@ export class ProductDetails {
       quantity: this.quantity()
     });
   }
+*/
+  productId: number = 0;
+  selectedProduct: any = null;
 
-}
+  constructor(private route: ActivatedRoute) {}
+
+  ngOnInit(): void {
+
+    this.productId = Number(
+      this.route.snapshot.paramMap.get('id')
+    );
+
+    for (let item of products) {
+      if (item.id === this.productId) {
+        this.selectedProduct = item;
+        break;
+      }
+    }
+  }}

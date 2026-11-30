@@ -10,24 +10,21 @@ import { Footer } from './footer/footer';
 import { FormsModule } from '@angular/forms';
 import { ShoppingCart } from './shopping-cart/shopping-cart';
 import { DirectivesDemo } from './directives-demo/directives-demo';
+import { Home } from './home/home';
+import { Products } from './products/products';
+import { Categories } from './categories/categories';
+import { NotFound } from './not-found/not-found';
 
 @NgModule({
-  declarations: [
-    App,
-    Header,
-    Navbar,
-    ProductList,
-    Footer
-  ],
+  declarations: [App, Header, Navbar, ProductList, Footer, Home, Products,ProductDetails,Categories, NotFound],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    ProductDetails,
     ShoppingCart,
-    DirectivesDemo
+    DirectivesDemo,
   ],
   providers: [],
-  bootstrap: [App]
+  bootstrap: [App],
 })
-export class AppModule { }
+export class AppModule {}

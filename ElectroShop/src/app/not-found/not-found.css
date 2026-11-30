@@ -1,0 +1,29 @@
+.not-found {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f8f6ee;
+}
+
+h1 {
+  font-size: 90px;
+  color: darkolivegreen;
+  margin: 0;
+}
+
+h2 {
+  color: darkolivegreen;
+  font-size: 30px;
+}
+
+button {
+  background-color: darkolivegreen;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #3d4f23;
+}

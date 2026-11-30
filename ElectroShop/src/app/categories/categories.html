@@ -1,0 +1,13 @@
+<h1>Categories</h1>
+
+@if (isLoading()) {
+  <p>Loading categories...</p>
+} @else {
+  <div class="categories">
+    @for (item of categories(); track item) {
+      <div class="category">
+        <h2>{{ item }}</h2>
+      </div>
+    }
+  </div>
+}

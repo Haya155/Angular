@@ -1,4 +1,4 @@
-<h2>Product Details</h2>
+<!--<h2>Product Details</h2>
 
 <div class="details">
 
@@ -30,4 +30,48 @@
 
   </div>
 
-</div>
+</div>-->
+<h1>Product Details</h1>
+
+@if (selectedProduct) {
+
+  <div class="details">
+
+    <img [src]="selectedProduct.image"
+         [alt]="selectedProduct.name">
+
+    <div class="information">
+
+      <h2>{{ selectedProduct.name }}</h2>
+
+      <p>{{ selectedProduct.description }}</p>
+
+      <p>Price: ${{ selectedProduct.price }}</p>
+
+      <p>Category: {{ selectedProduct.category }}</p>
+
+      @if (selectedProduct.isAvailable) {
+        <p class="available">In Stock</p>
+      } @else {
+        <p class="unavailable">Out of Stock</p>
+      }
+
+      @if (selectedProduct.discount) {
+        <p>Discount: {{ selectedProduct.discount }}%</p>
+      } @else {
+        <p>No Discount</p>
+      }
+
+    </div>
+
+  </div>
+
+} @else {
+
+  <h2 class="not-found">Product Not Found</h2>
+
+}
+
+<button routerLink="/products">
+  Back to Products
+</button>
