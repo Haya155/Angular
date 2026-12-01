@@ -20,12 +20,15 @@
         <p class="unavailable">Out of Stock</p>
       }
 
-      @if (item.discount) {
+      @if (item.discount > 0) {
         <p>Discount: {{ item.discount }}%</p>
       }
 
       <button [routerLink]="['/products', item.id]">
         View Details
+      </button>
+      <button (click)="deleteProduct(item.id)">
+        Delete
       </button>
 
     </div>

@@ -44,3 +44,43 @@
   margin: 25px;
   border-radius: 12px;
 }
+.featured {
+  padding: 30px;
+  text-align: center;
+}
+
+.featured-products {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.featured-product {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 25px;
+  width: 220px;
+}
+
+.featured-product a {
+  color: darkolivegreen;
+  font-weight: bold;
+}
+.overview {
+  background-color: #f5f6ef;
+  border: 1px solid darkolivegreen;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 25px;
+  text-align: center;
+}
+
+.overview h2 {
+  color: darkolivegreen;
+}
+
+.overview p {
+  font-size: 20px;
+  font-weight: bold;
+}

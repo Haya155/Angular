@@ -1,7 +1,7 @@
-
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { products } from '../products/products';
+import { ProductService } from '../services/product.service';
+import { Product } from '../models/product.model';
 
 @Component({
   selector: 'app-product-details',
@@ -9,53 +9,21 @@ import { products } from '../products/products';
   styleUrl: './product-details.css',
   templateUrl: './product-details.html',
 })
-export class ProductDetails {
+export class ProductDetails implements OnInit {
 
-  /*@Input() productName: string = "";
-  @Input() productDescription: string = "";
-  @Input() productPrice: number = 0;
-  @Input() isAvailable: boolean = false;
-@Input() productImage: string = "";
-  @Output() cartAdded = new EventEmitter<{
-    name: string;
-    quantity: number;
-  }>();
+  productService = inject(ProductService);
+  route = inject(ActivatedRoute);//جبت رقم المنتج من الرابط
 
-
-  quantity = signal(1);
-
-  increaseQuantity(): void {
-    this.quantity.update(value => value + 1);
-  }
-
-  decreaseQuantity(): void {
-    if (this.quantity() > 1) {
-      this.quantity.update(value => value - 1);
-    }
-  }
-
-  addToCart(): void {
-    this.cartAdded.emit({
-      name: this.productName,
-      quantity: this.quantity()
-    });
-  }
-*/
   productId: number = 0;
-  selectedProduct: any = null;
-
-  constructor(private route: ActivatedRoute) {}
+  selectedProduct: Product | undefined;
 
   ngOnInit(): void {
 
     this.productId = Number(
-      this.route.snapshot.paramMap.get('id')
+      this.route.snapshot.paramMap.get('id')//استخرجنا رقم المنتج
     );
 
-    for (let item of products) {
-      if (item.id === this.productId) {
-        this.selectedProduct = item;
-        break;
-      }
-    }
-  }}
+    this.selectedProduct =
+      this.productService.getProductById(this.productId);//ببعث رقم المنتج للسيرفيس والسيرفيس ببحث عنه وبرجع المنتج المطلوب 
+  }
+}

@@ -6,8 +6,44 @@
   <a routerLink="/products">View Products</a>
   <a routerLink="/categories">View Categories</a>
 </section>
+<section class="overview">
+
+  <h2>ELECTROSHOP OVERVIEW</h2>
+
+  <p>
+    {{ totalProducts }} Total Products |
+    {{ availableProducts }} Available Products
+  </p>
+
+</section>
 
 <section class="offers">
   <h2>Special Offer!</h2>
   <p>{{ offer }}</p>
+</section>
+
+<section class="featured">
+
+  <h2>Featured Products</h2>
+
+  <div class="featured-products">
+
+    @for (item of featuredProducts; track item.id) {
+
+      <div class="featured-product">
+
+        <h3>{{ item.name }}</h3>
+
+        <p>Price: ${{ item.price }}</p>
+
+        <a [routerLink]="['/products', item.id]">
+          View Details
+        </a>
+
+      </div>
+
+    }
+
+  </div>
+
 </section>

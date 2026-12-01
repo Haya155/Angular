@@ -1,7 +1,42 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { ProductService } from '../services/product.service';
+import { Product } from '../models/product.model';
 
-export const products: {
-  id: number;
+@Component({
+  selector: 'app-products',
+  standalone: false,
+  templateUrl: './products.html',
+  styleUrl: './products.css'
+})
+export class Products implements OnInit {
+
+  productService = inject(ProductService);
+
+  products: Product[] = [];
+
+  /*ngOnInit(): void {
+    this.products = this.productService.getProducts();
+  }*/
+ ngOnInit(): void {
+  this.productService.getProductsObservable().subscribe(data => {
+     this.products = data;
+    });
+}
+   /*deleteProduct(id: number): void {
+    this.productService.deleteProduct(id);
+    this.products = this.productService.getProducts();
+  }*/
+ deleteProduct(id: number): void {
+
+  this.productService.deleteProduct(id);
+
+  this.productService.getProductsObservable().subscribe(data => {
+      this.products = data;
+    });
+}
+}
+  
+  /*id: number;
   name: string;
   description: string;
   price: number;
@@ -80,5 +115,4 @@ export const products: {
 export class Products {
 
   products = products;
-
-}
+*/
