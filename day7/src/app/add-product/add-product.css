@@ -1,0 +1,82 @@
+.add-product {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #e8d5dc;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+h1 {
+    color: #701c35;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    color: #444;
+    font-weight: bold;
+}
+
+input,
+textarea,
+select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #701c35;
+}
+
+.availability {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+button {
+    background-color: #701c35;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #943c55;
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.back-btn {
+    background-color: #eee;
+    color: #701c35;
+}
+
+.back-btn:hover {
+    background-color: #ddd;
+}

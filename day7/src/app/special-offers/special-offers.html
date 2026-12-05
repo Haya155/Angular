@@ -1,0 +1,48 @@
+<section class="special-offers">
+
+    <h1>Special Offers</h1>
+    <p>Discover our latest discounts!</p>
+
+    @if (products.length > 0) {
+
+        <div class="offers-grid">
+
+            @for (product of products | slice:0:6; track product.id) {
+
+                <div class="offer-card">
+
+                    <span class="discount">
+                        {{product.discount / 100 | percent}} OFF
+                    </span>
+
+                    <img [src]="product.image">
+
+                    <h3>{{product.name | titlecase}}</h3>
+
+                    <p>{{product.category | titlecase}}</p>
+
+                    <p class="original-price">
+                        {{product.price | currency:'JOD'}}
+                    </p>
+
+                    <p class="final-price">
+                        {{getFinalPrice(product) | currency:'JOD'}}
+                    </p>
+
+                    <button [routerLink]="['/products', product.id]">
+                        View Details
+                    </button>
+
+                </div>
+
+            }
+
+        </div>
+
+    } @else {
+
+        <h2>No Special Offers Available</h2>
+
+    }
+
+</section>

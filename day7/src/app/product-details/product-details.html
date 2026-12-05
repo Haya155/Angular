@@ -1,0 +1,55 @@
+<section class="product-details">
+
+    @if (selectedProduct) {
+
+        <div class="details-card">
+
+            <img [src]="selectedProduct.image">
+
+            <h3>{{selectedProduct.name | titlecase}}</h3>
+
+            <p>Category: {{selectedProduct.category | titlecase}}</p>
+
+            <p>{{selectedProduct.description | slice:0:60}}</p>
+
+            <p>Original Price:
+                {{selectedProduct.price | currency:'JOD'}}
+            </p>
+
+            <p>Discount:
+                {{selectedProduct.discount / 100 | percent}}
+            </p>
+
+            <p>Final Price:
+                {{finalPrice | currency:'JOD'}}
+            </p>
+
+            <p>Price Value:
+                {{finalPrice | number:'1.2-2'}}
+            </p>
+
+            @if (selectedProduct.isAvailable) {
+
+                <p class="available">Available</p>
+
+            } @else {
+
+                <p class="unavailable">Out of Stock</p>
+
+            }
+
+        </div>
+
+    } @else {
+
+        <h2>Product Not Found</h2>
+
+        <p>The requested product does not exist.</p>
+
+    }
+
+    <button class="back-btn" routerLink="/products">
+        Back to Products
+    </button>
+
+</section>

@@ -1,0 +1,88 @@
+<section class="add-product">
+
+    <h1>Add New Product</h1>
+
+    <form #productForm="ngForm" (ngSubmit)="addProduct()">
+
+        <label>Product Name</label>
+
+        <input type="text"
+               name="name"
+               [(ngModel)]="product.name"
+               required>
+
+        <label>Description</label>
+
+        <textarea name="description"
+                  [(ngModel)]="product.description"
+                  required>
+        </textarea>
+
+        <label>Price</label>
+
+        <input type="number"
+               name="price"
+               [(ngModel)]="product.price"
+               min="0.01"
+               required>
+
+        <label>Category</label>
+
+        <select name="category"
+                [(ngModel)]="product.category"
+                required>
+
+            <option value="">Select Category</option>
+            <option value="Laptops">Laptops</option>
+            <option value="Smartphones">Smartphones</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Gaming">Gaming</option>
+            <option value="Home Appliances">Home Appliances</option>
+
+        </select>
+
+        <label>Image Path</label>
+
+        <input type="text"
+               name="image"
+               [(ngModel)]="product.image"
+               placeholder="images/laptop.webp"
+               required>
+
+        <label>Discount (%)</label>
+
+        <input type="number"
+               name="discount"
+               [(ngModel)]="product.discount"
+               min="0"
+               max="100"
+               required>
+
+        <label class="availability">
+
+            <input type="checkbox"
+                   name="isAvailable"
+                   [(ngModel)]="product.isAvailable">
+
+            Available
+
+        </label>
+
+        <button type="submit"
+                [disabled]="productForm.invalid">
+
+            Add Product
+
+        </button>
+
+        <button type="button"
+                class="back-btn"
+                routerLink="/products">
+
+            Cancel
+
+        </button>
+
+    </form>
+
+</section>
