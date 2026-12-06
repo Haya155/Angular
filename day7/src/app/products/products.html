@@ -1,59 +1,40 @@
-<section class="products">
+<h1>Electronics Products</h1>
 
-    <h1>Our Products</h1>
+<div class="product-list">
 
-    <div class="product-list">
+  @for (product of products; track product.id) {
 
-        @for (product of products; track product.id) {
+    <div class="product-card">
 
-            
-            <div class="product-card" [ngClass]="{'available': product.isAvailable, 'unavailable': !product.isAvailable,'discounted':product.discount>0}">
+      <img [src]="product.thumbnail"
+           [alt]="product.title">
 
-                <img [src]="product.image">
+      <h3>{{ product.title }}</h3>
 
-                <h3>{{product.name|uppercase}}</h3>
+      <p>Price: {{ product.price | currency:'USD' }}</p>
 
-                <p>{{product.category | titlecase}}</p>
+      <p>Category: {{ product.category | titlecase }}</p>
 
-                <p>{{product.description|slice:0:35}}</p>
+      <p>Brand: {{ product.brand }}</p>
 
-                <p>{{product.price|currency:'JOD'}}</p>
+      <p>Rating: {{ product.rating }} / 5 ⭐</p>
 
-                <p>{{product.discount/100|percent}}</p>
+      @if (product.discountPercentage > 0) {
+        <p>Discount: {{ product.discountPercentage }}%</p>
+      }
+      <button [routerLink]="['/products', product.id]">
+        View Details
+      </button>
+      <button class="add-cart-btn"
+        (click)="addToCart(product)"
+        [disabled]="product.stock === 0">
 
-                <p>{{product.price | number:'1.2-2'}}</p>
+        Add to Cart
 
-                @if (product.isAvailable) {
-
-                    <p>Available</p>
-
-                } @else {
-
-                    <p>Out of Stock</p>
-
-                }
-
-
-                @if (product.discount > 0) {
-                    <p [ngStyle]="{
-                        'background-color': product.discount >= 20 ? '#701c35' : 'orange',
-                        'color': 'white'
-                    }">
-                        Special Offer
-                    </p>
-                }
-
-                <button [routerLink]="['/products', product.id]">
-                    View Details
-                </button>
-
-                <button (click)="deleteProduct(product.id)">
-                    Delete
-                </button>
-
-            </div>
-        }
+      </button>
 
     </div>
 
-</section>
+  }
+
+</div>

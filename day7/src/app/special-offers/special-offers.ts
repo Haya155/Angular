@@ -1,24 +1,43 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { ProductService } from '../services/product.service';
-import { Product } from '../models/product.model';
-
+import { ApiProduct } from '../models/api-product';
+import { CartService } from '../services/cart';
 @Component({
   selector: 'app-special-offers',
   standalone: false,
   templateUrl: './special-offers.html',
-  styleUrl: './special-offers.css',
+  styleUrl: './special-offers.css'
 })
 export class SpecialOffers implements OnInit {
 
-    products: Product[] = [];
+  private productService = inject(ProductService);
+  private cdr = inject(ChangeDetectorRef);
 
-    private productService = inject(ProductService);
+  products: ApiProduct[] = [];
+  cartService = inject(CartService);
 
-    ngOnInit(): void {
-        this.products = this.productService.getDiscountedProducts();
-    }
+addToCart(product: ApiProduct): void {
+  this.cartService.addToCart(product);
+}
 
-    getFinalPrice(product: Product): number {
-        return this.productService.getFinalPrice(product);
-    }
+  ngOnInit(): void {
+
+    this.productService.getDiscountedProducts()
+      .subscribe(data => {
+
+        this.products = data.products.filter(p =>
+          (p.category === 'laptops' ||
+           p.category === 'smartphones' ||
+           p.category === 'tablets' ||
+           p.category === 'mobile-accessories') &&
+           p.discountPercentage > 0
+        );
+
+        this.cdr.detectChanges();
+
+      });
+  }
+  getFinalPrice(price: number, discount: number): number {
+  return price - (price * discount / 100);
+}
 }

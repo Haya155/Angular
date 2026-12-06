@@ -1,0 +1,87 @@
+<div class="checkout-container">
+
+  <h1>Checkout</h1>
+
+  @if (items.length === 0) {
+
+    <h2>Your cart is empty</h2>
+
+    <a routerLink="/products">Continue Shopping</a>
+
+  } @else {
+
+    <form #checkoutForm="ngForm"
+          (ngSubmit)="placeOrder()">
+
+      <h2>Customer Information</h2>
+
+      <label>Customer Name</label>
+
+      <input type="text"
+             name="customerName"
+             [(ngModel)]="customerName"
+             required
+             minlength="3">
+
+      <label>Email</label>
+
+      <input type="email"
+             name="email"
+             [(ngModel)]="email"
+             required
+             email>
+
+      <label>Phone Number</label>
+
+      <input type="tel"
+             name="phone"
+             [(ngModel)]="phone"
+             required
+             pattern="[0-9+ ]{7,15}">
+
+      <label>Delivery Address</label>
+
+      <textarea name="address"
+                [(ngModel)]="address"
+                required>
+      </textarea>
+
+      <h2>Order Summary</h2>
+
+      @for (item of items; track item.product.id) {
+
+        <div class="order-item">
+
+          <span>
+            {{ item.product.title }}
+            × {{ item.quantity }}
+          </span>
+
+          <span>
+            {{ cartService.getSubtotal(item) | currency:'USD' }}
+          </span>
+
+        </div>
+
+      }
+
+      <h2>
+        Total: {{ getTotal() | currency:'USD' }}
+      </h2>
+
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+
+      <button type="submit"
+              [disabled]="checkoutForm.invalid || isSubmitting">
+
+        {{ isSubmitting ? 'Submitting...' : 'Confirm Order' }}
+
+      </button>
+
+    </form>
+
+  }
+
+</div>

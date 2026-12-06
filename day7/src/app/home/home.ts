@@ -1,30 +1,52 @@
-import { Component,inject,OnInit } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { ProductService } from '../services/product.service';
-import { Product } from '../models/product.model';
+import { ApiProduct } from '../models/api-product';
+
 @Component({
   selector: 'app-home',
   standalone: false,
-  styleUrl: './home.css',
   templateUrl: './home.html',
+  styleUrl: './home.css'
 })
 export class Home implements OnInit {
- welcomeMessage: string = 'welcome to electroshop';
- description: string = 'Discover the latest electronics and special offers.';
- products: Product[] = [];
- totalProducts: number = 0;
- availableProducts: number = 0;
- discountedProducts: number = 0;
- private productService=inject(ProductService);
-ngOnInit(): void {
-  this.products = this.productService.getProducts();
 
-  this.totalProducts = this.productService.getTotalProducts();
+  private productService = inject(ProductService);
+  private cdr = inject(ChangeDetectorRef);
 
-  this.availableProducts = this.productService.getAvailableProductCount();
+  products: ApiProduct[] = [];
+  featuredProducts: ApiProduct[] = [];
 
-  this.discountedProducts = this.productService.getDiscountedProductCount();
-}
+  totalProducts: number = 0;
+  availableProducts: number = 0;
+  discountedProducts: number = 0;
+welcomeMessage: string = 'Welcome to ElectroShop';
 
+description: string = 'Discover the latest electronics and special offers.';
+  ngOnInit(): void {
 
+    this.productService.getProducts().subscribe(data => {
 
+      this.products = data.products.filter(p =>
+        p.category === 'laptops' ||
+        p.category === 'smartphones' ||
+        p.category === 'tablets' ||
+        p.category === 'mobile-accessories'
+      );
+
+      this.featuredProducts = this.products.slice(0, 4);
+
+      this.totalProducts = this.products.length;
+
+      this.availableProducts = this.products.filter(
+        p => p.stock > 0
+      ).length;
+
+      this.discountedProducts = this.products.filter(
+        p => p.discountPercentage > 0
+      ).length;
+
+      this.cdr.detectChanges();
+
+    });
+  }
 }

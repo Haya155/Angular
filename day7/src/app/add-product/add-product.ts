@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+/*import { Component, inject } from '@angular/core';
 import { Product } from '../models/product.model';
 import { ProductService } from '../services/product.service';
 import { Router } from '@angular/router';
@@ -33,4 +33,4 @@ export class AddProduct {
 
         this.router.navigate(['/products']);
     }
-}
+}*/

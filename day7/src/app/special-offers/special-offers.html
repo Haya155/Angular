@@ -1,48 +1,43 @@
-<section class="special-offers">
+<h1>Special Offers</h1>
 
-    <h1>Special Offers</h1>
-    <p>Discover our latest discounts!</p>
+<div class="product-list">
 
-    @if (products.length > 0) {
+  @for (product of products; track product.id) {
 
-        <div class="offers-grid">
+    <div class="product-card">
 
-            @for (product of products | slice:0:6; track product.id) {
+      <img [src]="product.thumbnail"
+           [alt]="product.title">
 
-                <div class="offer-card">
+      <h3>{{ product.title }}</h3>
 
-                    <span class="discount">
-                        {{product.discount / 100 | percent}} OFF
-                    </span>
+      <p>
+        Original Price:
+        <del>{{ product.price | currency:'USD' }}</del>
+      </p>
 
-                    <img [src]="product.image">
+      <p>
+        Discount: {{ product.discountPercentage }}%
+      </p>
 
-                    <h3>{{product.name | titlecase}}</h3>
+      <p>
+        Final Price:
+        {{ getFinalPrice(
+          product.price,
+          product.discountPercentage
+        ) | currency:'USD' }}
+      </p>
 
-                    <p>{{product.category | titlecase}}</p>
+      <button [routerLink]="['/products', product.id]">
+        View Details
+      </button>
+      <button (click)="addToCart(product)"
+        [disabled]="product.stock === 0">
+  Add to Cart
+</button>
 
-                    <p class="original-price">
-                        {{product.price | currency:'JOD'}}
-                    </p>
+    </div>
 
-                    <p class="final-price">
-                        {{getFinalPrice(product) | currency:'JOD'}}
-                    </p>
+  }
 
-                    <button [routerLink]="['/products', product.id]">
-                        View Details
-                    </button>
-
-                </div>
-
-            }
-
-        </div>
-
-    } @else {
-
-        <h2>No Special Offers Available</h2>
-
-    }
-
-</section>
+</div>

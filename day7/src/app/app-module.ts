@@ -10,8 +10,11 @@ import { SpecialOffers } from './special-offers/special-offers';
 import { NotFound } from './not-found/not-found';
 import { Navbar } from './navbar/navbar';
 import { Footer } from './footer/footer';
-import { AddProduct } from './add-product/add-product';
 import { FormsModule } from '@angular/forms';
+import { provideHttpClient } from '@angular/common/http';
+import { Cart } from './cart/cart';
+import { Checkout } from './checkout/checkout';
+import { OrderConfirmation } from './order-confirmation/order-confirmation';
 
 @NgModule({
   declarations: [
@@ -24,10 +27,12 @@ import { FormsModule } from '@angular/forms';
     NotFound,
     Navbar,
     Footer,
-    AddProduct,
+    Cart,
+    Checkout,
+    OrderConfirmation,
   ],
-  imports: [BrowserModule, AppRoutingModule,FormsModule],
-  providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],
+  imports: [BrowserModule, AppRoutingModule, FormsModule],
+  providers: [provideBrowserGlobalErrorListeners(), provideClientHydration(), provideHttpClient()],
   bootstrap: [App],
 })
 export class AppModule {}

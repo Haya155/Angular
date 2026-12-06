@@ -1,31 +1,41 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { ProductService } from '../services/product.service';
-import { Product } from '../models/product.model';
-
+import { ApiProduct } from '../models/api-product';
 @Component({
   selector: 'app-categories',
   standalone: false,
-  styleUrl: './categories.css',
   templateUrl: './categories.html',
+  styleUrl: './categories.css'
 })
 export class Categories implements OnInit {
 
-    categories: string[] = [];
+  private productService = inject(ProductService);
+  private cdr = inject(ChangeDetectorRef);
+  products: ApiProduct[] = [];
+  categories: string[] = [];
+  selectedCategory: string = '';
+  ngOnInit(): void {
+    this.productService.getCategories().subscribe(data => {
 
-    selectedCategory: string = '';
+      this.categories = data.filter(c =>
+        c === 'laptops' ||
+        c === 'smartphones' ||
+        c === 'tablets' ||
+        c === 'mobile-accessories'
+      );
 
-    selectedProducts: Product[] = [];
+      this.cdr.detectChanges();
+    });
+  }selectCategory(category: string): void {
 
-    private productService = inject(ProductService);
+  this.selectedCategory = category;
 
-    ngOnInit(): void {
-     this.categories=this.productService.getCategories();
-    }
-     selectCategory(category: string): void {
-        this.selectedCategory = category;
-        this.selectedProducts = this.productService.getProductsByCategory(category);
-    }
-    getCategoryCount(category: string): number {
-    return this.productService.getProductsByCategory(category).length;
-    }
+  this.productService.getProductsByCategory(category)
+    .subscribe(data => {
+
+      this.products = data.products;
+      this.cdr.detectChanges();
+
+    });
+}
 }

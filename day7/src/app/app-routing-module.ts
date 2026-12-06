@@ -4,17 +4,29 @@ import { Home } from './home/home';
 import { Products } from './products/products';
 import { Categories } from './categories/categories';
 import { ProductDetails } from './product-details/product-details';
-import { AddProduct } from './add-product/add-product';
-import { NotFound } from './not-found/not-found';
 import { SpecialOffers } from './special-offers/special-offers';
+import { Cart } from './cart/cart';
+import { Checkout } from './checkout/checkout';
+
+import { OrderConfirmation } from'./order-confirmation/order-confirmation';
+import { NotFound } from './not-found/not-found';
+
 
 const routes: Routes = [
   { path: '', component: Home },
   { path: 'products', component: Products },
   { path: 'categories', component: Categories },
   { path: 'products/:id', component: ProductDetails },
-  { path: 'add-product', component: AddProduct },
+  {
+  path: 'products/:id',
+  component: ProductDetails
+  },
   { path: 'special-offers', component: SpecialOffers },
+  { path: 'cart', component: Cart },
+  { path: 'checkout', component: Checkout },
+
+{ path: 'order-confirmation',
+  component: OrderConfirmation },
   { path: '**', component: NotFound }
 ];
 

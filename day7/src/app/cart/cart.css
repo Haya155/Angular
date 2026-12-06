@@ -1,0 +1,94 @@
+.cart-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 25px;
+  overflow-x: auto;
+}
+
+h1 {
+  color: #701c35;
+  margin-bottom: 30px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th {
+  background: #701c35;
+  color: white;
+  padding: 18px;
+}
+
+td {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+td img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+button {
+  background: #701c35;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.remove-btn {
+  background: #c0392b;
+}
+
+.cart-summary {
+  margin-top: 30px;
+  text-align: right;
+}
+
+.cart-summary h2 {
+  color: #701c35;
+  margin-bottom: 25px;
+}
+
+.checkout-btn,
+.continue-btn,
+.empty-cart a {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin: 5px;
+}
+
+.checkout-btn,
+.empty-cart a {
+  background: #701c35;
+  color: white;
+}
+
+.continue-btn {
+  border: 1px solid #701c35;
+  color: #701c35;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f8f5f6;
+  border-radius: 10px;
+}

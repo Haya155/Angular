@@ -1,0 +1,95 @@
+<div class="cart-container">
+
+  <h1>Shopping Cart</h1>
+
+  @if (items.length === 0) {
+
+    <div class="empty-cart">
+      <h2>Your cart is empty</h2>
+
+      <a routerLink="/products">
+        Continue Shopping
+      </a>
+    </div>
+
+  } @else {
+
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (item of items; track item.product.id) {
+
+          <tr>
+            <td>
+              <img [src]="item.product.thumbnail"
+                   [alt]="item.product.title">
+
+              {{ item.product.title }}
+            </td>
+
+            <td>
+              {{ getSubtotal(item) / item.quantity | currency:'USD' }}
+            </td>
+
+            <td>
+              <button
+                (click)="decreaseQuantity(item.product.id)"
+                [disabled]="item.quantity === 1">
+                -
+              </button>
+
+              {{ item.quantity }}
+
+              <button
+                (click)="increaseQuantity(item.product.id)"
+                [disabled]="item.quantity >= item.product.stock">
+                +
+              </button>
+            </td>
+
+            <td>
+              {{ getSubtotal(item) | currency:'USD' }}
+            </td>
+
+            <td>
+              <button class="remove-btn"
+                (click)="removeFromCart(item.product.id)">
+                Remove
+              </button>
+            </td>
+          </tr>
+
+        }
+
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+
+      <h2>
+        Grand Total: {{ getTotal() | currency:'USD' }}
+      </h2>
+
+      <a routerLink="/products" class="continue-btn">
+        Continue Shopping
+      </a>
+
+      <a routerLink="/checkout" class="checkout-btn">
+        Checkout
+      </a>
+
+    </div>
+
+  }
+
+</div>

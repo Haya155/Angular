@@ -1,55 +1,122 @@
-<section class="product-details">
+<h1>Product Details</h1>
 
-    @if (selectedProduct) {
+@if (isLoading) {
 
-        <div class="details-card">
+  <p>Loading product details...</p>
 
-            <img [src]="selectedProduct.image">
+} @else if (isNotFound) {
 
-            <h3>{{selectedProduct.name | titlecase}}</h3>
+  <h2>Product Not Found</h2>
 
-            <p>Category: {{selectedProduct.category | titlecase}}</p>
+  <button routerLink="/products">
+    Back to Products
+  </button>
 
-            <p>{{selectedProduct.description | slice:0:60}}</p>
+} @else if (selectedProduct) {
 
-            <p>Original Price:
-                {{selectedProduct.price | currency:'JOD'}}
-            </p>
+  <div class="product-details">
 
-            <p>Discount:
-                {{selectedProduct.discount / 100 | percent}}
-            </p>
+    <img [src]="selectedProduct.thumbnail"
+         [alt]="selectedProduct.title">
 
-            <p>Final Price:
-                {{finalPrice | currency:'JOD'}}
-            </p>
+    <h2>{{ selectedProduct.title }}</h2>
 
-            <p>Price Value:
-                {{finalPrice | number:'1.2-2'}}
-            </p>
+    <p>{{ selectedProduct.description }}</p>
 
-            @if (selectedProduct.isAvailable) {
+    <p>Brand: {{ selectedProduct.brand }}</p>
 
-                <p class="available">Available</p>
+    <p>Category: {{ selectedProduct.category | titlecase }}</p>
 
-            } @else {
+    <p>Rating: {{ selectedProduct.rating }} / 5</p>
 
-                <p class="unavailable">Out of Stock</p>
+    <!-- Price and Discount -->
 
-            }
+    @if (selectedProduct.discountPercentage > 0) {
 
-        </div>
+      <p>
+        Original Price:
+        <del>{{ selectedProduct.price | currency:'USD' }}</del>
+      </p>
+
+      <p>
+        Discount: {{ selectedProduct.discountPercentage }}%
+      </p>
+
+      <p>
+        Final Price:
+        {{ getFinalPrice(
+          selectedProduct.price,
+          selectedProduct.discountPercentage
+        ) | currency:'USD' }}
+      </p>
 
     } @else {
 
-        <h2>Product Not Found</h2>
-
-        <p>The requested product does not exist.</p>
+      <p>Price: {{ selectedProduct.price | currency:'USD' }}</p>
 
     }
 
-    <button class="back-btn" routerLink="/products">
-        Back to Products
-    </button>
+    <!-- Stock -->
 
-</section>
+    @if (selectedProduct.stock > 0) {
+
+      <p>In Stock: {{ selectedProduct.stock }}</p>
+
+    } @else {
+
+      <p>Out of Stock</p>
+
+    }
+
+    <!-- Technical Specifications -->
+
+    @if (selectedProduct.weight != null ||
+         selectedProduct.dimensions ||
+         selectedProduct.warrantyInformation) {
+
+      <h3>Technical Specifications</h3>
+
+      @if (selectedProduct.weight != null) {
+
+        <p>Weight: {{ selectedProduct.weight }}</p>
+
+      }
+
+      @if (selectedProduct.dimensions) {
+
+        <p>Width: {{ selectedProduct.dimensions.width }}</p>
+
+        <p>Height: {{ selectedProduct.dimensions.height }}</p>
+
+        <p>Depth: {{ selectedProduct.dimensions.depth }}</p>
+
+      }
+
+      @if (selectedProduct.warrantyInformation) {
+
+        <p>Warranty: {{ selectedProduct.warrantyInformation }}</p>
+
+      }
+
+    }
+
+    <button routerLink="/products">
+      Back to Products
+    </button>
+    <button (click)="addToCart(selectedProduct)"
+        [disabled]="selectedProduct.stock === 0">
+  Add to Cart
+</button>
+
+  </div>
+
+} @else {
+
+  <p>Unable to load product. Please try again.</p>
+
+  <button routerLink="/products">
+    Back to Products
+  </button>
+
+
+}
