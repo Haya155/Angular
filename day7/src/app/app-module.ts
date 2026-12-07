@@ -15,6 +15,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { Cart } from './cart/cart';
 import { Checkout } from './checkout/checkout';
 import { OrderConfirmation } from './order-confirmation/order-confirmation';
+import { ProductManagement } from './product-management/product-management';
 
 @NgModule({
   declarations: [
@@ -30,6 +31,7 @@ import { OrderConfirmation } from './order-confirmation/order-confirmation';
     Cart,
     Checkout,
     OrderConfirmation,
+    ProductManagement,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration(), provideHttpClient()],

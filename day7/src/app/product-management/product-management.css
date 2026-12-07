@@ -1,0 +1,165 @@
+:host {
+  display: block;
+  padding: 30px;
+  background-color: #f8f5f6;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+/* Page Title */
+h1 {
+  color: #701c35;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+h2 {
+  color: #701c35;
+  margin-top: 25px;
+  margin-bottom: 20px;
+}
+
+/* Products Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px #0000000d;
+  margin-top: 30px;
+}
+
+thead {
+  background-color: #701c35;
+  color: white;
+}
+
+th {
+  padding: 18px 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #eeeeee;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+tbody tr:hover {
+  background-color: #faf0f3;
+}
+
+/* Product Image */
+td img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 8px;
+  background-color: #f8f8f8;
+}
+
+/* Buttons */
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #701c35;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background-color: #501126;
+}
+
+td button {
+  margin: 4px;
+}
+
+/* Delete Button */
+td button:last-child {
+  background-color: #fff0f0;
+  color: #c62828;
+  border: 1px solid #e8baba;
+}
+
+td button:last-child:hover {
+  background-color: #c62828;
+  color: white;
+}
+
+/* Update Product Fields */
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #701c35;
+  margin-top: 15px;
+  margin-bottom: 7px;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 15px;
+  border: 1px solid #d8c8ce;
+  border-radius: 8px;
+  background-color: white;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 15px;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #701c35;
+  box-shadow: 0 0 0 3px #701c3510;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Update Button */
+:host > button {
+  padding: 12px 25px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+/* Success Message */
+:host > p {
+  background-color: #eaf7ed;
+  color: #237a3b;
+  border: 1px solid #b8dfc2;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  :host {
+    padding: 15px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+}

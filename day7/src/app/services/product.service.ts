@@ -36,5 +36,14 @@ getDiscountedProducts() {
   return this.http.get<ProductsResponse>(
     this.apiUrl + '?limit=0'
   );
+
+}
+updateProduct(id: number, product: ApiProduct) {
+  return this.http.put<ApiProduct>(this.apiUrl+'/'+id,product);
+  
+
+}
+deleteProduct(id: number) {
+return this.http.delete<ApiProduct>(this.apiUrl+'/'+id);
 }
 }
